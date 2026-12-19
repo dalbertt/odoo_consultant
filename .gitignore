@@ -1,0 +1,14 @@
+# Secrets
+.env
+conf/odoo.conf
+
+# Local copy of the Odoo Community source (see README)
+odoo_addons/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS
+.DS_Store
+Thumbs.db
