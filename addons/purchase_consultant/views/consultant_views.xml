@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_consultant_view_form" model="ir.ui.view">
+        <field name="name">purchase.consultant.form</field>
+        <field name="model">purchase.consultant</field>
+        <field name="arch" type="xml">
+            <form string="Consultor de Compras">
+                <p>El consultor puede consultar el código de Compras y Contabilidad, pero no la configuración ni los datos de la instancia. Comprueba las referencias antes de aplicar sus respuestas.</p>
+                <group>
+                    <field name="question" placeholder="Escribe tu consulta"/>
+                    <field name="answer" widget="html" placeholder="La respuesta aparecerá aquí"/>
+                </group>
+                <footer>
+                    <button name="action_ask" type="object" string="Consultar" class="btn-primary"/>
+                    <button string="Cerrar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="purchase_consultant_action" model="ir.actions.act_window">
+        <field name="name">Consultor de Compras</field>
+        <field name="res_model">purchase.consultant</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="purchase_consultant_menu"
+              name="Consultor"
+              parent="purchase.menu_purchase_root"
+              action="purchase_consultant_action"
+              groups="purchase.group_purchase_user"
+              sequence="90"/>
+</odoo>
