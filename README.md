@@ -1,4 +1,4 @@
-# odoo-purchase-consultant
+# odoo_consultant
 
 An AI agent built with [LangChain Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) that runs inside **Odoo 19 Community**.
 It answers questions about Purchase and Accounting by searching and reading the Odoo source code, and it cites the files and line numbers behind each answer.
