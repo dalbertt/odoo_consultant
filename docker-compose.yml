@@ -1,0 +1,44 @@
+# Local demo: Odoo 19 Community with the purchase_consultant module.
+# The agent reads the Odoo source code that ships inside the image, so no
+# extra download is needed. For a pinned copy you can also browse from your
+# editor, add docker-compose.source.yml (see README).
+services:
+  web:
+    build: ./agent_image
+    image: odoo-purchase-consultant:19.0
+    container_name: odoo-demo
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8069:8069"
+    environment:
+      # Database connection used by the image entrypoint (local demo only).
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      PURCHASE_CONSULTANT_MODEL: ${PURCHASE_CONSULTANT_MODEL:-gpt-4o-mini}
+      LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
+      LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+      LANGSMITH_AGENT_ID: ${LANGSMITH_AGENT_ID:-}
+      LANGSMITH_AGENT_ENVIRONMENT: ${LANGSMITH_AGENT_ENVIRONMENT:-local}
+      LANGSMITH_WORKSPACE_ID: ${LANGSMITH_WORKSPACE_ID:-}
+      LANGSMITH_ENDPOINT: ${LANGSMITH_ENDPOINT:-}
+    volumes:
+      - odoo-demo-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons:ro
+
+  db:
+    image: postgres:16
+    container_name: odoo-db
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+    # No published ports: the database is only reachable from the web service.
+
+volumes:
+  odoo-demo-data:
+  odoo-db-data:

@@ -1,0 +1,29 @@
+# Optional override: run Odoo from a pinned copy of Odoo Community in
+# ./odoo_addons/odoo_19 (not tracked by Git) instead of the code in the image,
+# and let the agent read that same copy. Use it when you want the agent's file
+# and line citations to match a known commit that you can also open locally.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.source.yml up -d --build
+#
+# The image still provides Python and the system libraries, so check
+# compatibility when you choose another revision.
+services:
+  web:
+    environment:
+      ODOO_SOURCE_ROOT: /usr/lib/python3/dist-packages/addons
+    volumes:
+      # Replaces the odoo package of the image with the copy.
+      - type: bind
+        source: ./odoo_addons/odoo_19/odoo
+        target: /usr/lib/python3/dist-packages/odoo
+        read_only: true
+        bind:
+          create_host_path: false
+      # Odoo finds the addons next to its package (../addons), as in a source
+      # checkout. The agent reads this same directory.
+      - type: bind
+        source: ./odoo_addons/odoo_19/addons
+        target: /usr/lib/python3/dist-packages/addons
+        read_only: true
+        bind:
+          create_host_path: false
